@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 
 export default function Register() {
   const [username, setUsername] = useState('');
+  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -18,7 +19,7 @@ export default function Register() {
     setSuccess('');
 
     try {
-      const result = await axios.post('http://localhost:8080/api/auth/register', { username, email, password });
+      const result = await axios.post('http://localhost:8080/api/auth/register', { username, displayName, email, password });
       login(result.data.token, result.data.username);
       setSuccess('Account created successfully');
       setTimeout(() => navigate('/'), 900);
@@ -40,6 +41,15 @@ export default function Register() {
         <div className='mb-3'>
           <label className='form-label'>Email</label>
           <input type='email' className='form-control' value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </div>
+        <div className='mb-3'>
+          <label className='form-label'>Display Name</label>
+          <input
+            className='form-control'
+            value={displayName}
+            onChange={(e) => setDisplayName(e.target.value)}
+            required
+          />
         </div>
         <div className='mb-3'>
           <label className='form-label'>Password</label>

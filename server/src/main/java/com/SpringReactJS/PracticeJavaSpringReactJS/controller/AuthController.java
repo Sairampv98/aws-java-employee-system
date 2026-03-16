@@ -31,23 +31,21 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody AuthRequest request) {
-        if (request.getUsername() == null || request.getPassword() == null || request.getEmail() == null) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("username, email and password are required");
-        }
+        if (request.getUsername() == null ||
+    request.getPassword() == null ||
+    request.getEmail() == null ||
+    request.getDisplayName() == null) {
 
-        if (userRepository.existsByUsername(request.getUsername())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Username already exists");
-        }
-
-        if (userRepository.existsByEmail(request.getEmail())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exists");
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+            .body("username, displayName, email and password are required");
         }
 
         User saved = userRepository.save(User.builder()
-                .username(request.getUsername())
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .build());
+        .username(request.getUsername())
+        .displayName(request.getDisplayName())   // ADD THIS LINE
+        .email(request.getEmail())
+        .password(passwordEncoder.encode(request.getPassword()))
+        .build());
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new AuthResponse(UUID.randomUUID().toString(), saved.getUsername(), saved.getEmail()));

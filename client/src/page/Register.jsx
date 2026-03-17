@@ -19,7 +19,7 @@ export default function Register() {
     setSuccess('');
 
     try {
-      const result = await axios.post('http://localhost:8080/api/auth/register', { username, displayName, email, password });
+      const result = await axios.post('/api/auth/register', { username, displayName, email, password });
       login(result.data.token, result.data.username);
       setSuccess('Account created successfully');
       setTimeout(() => navigate('/'), 900);

@@ -21,7 +21,7 @@ export default function Home() {
     const loadEmployee = async () => {
         try {
             setLoading(true);
-            const result = await axios.get('http://localhost:8080/api/main/employee', {
+            const result = await axios.get('/api/main/employee', {
                 headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
             });
             setEmployee(result.data);
@@ -34,7 +34,7 @@ export default function Home() {
 
     const deleteEmployee = async (id) => {
         try {
-            await axios.delete(`http://localhost:8080/api/main/employee/${id}`, {
+            await axios.delete(`/api/main/employee/${id}`, {
                 headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
             });
             loadEmployee();

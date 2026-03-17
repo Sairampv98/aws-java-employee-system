@@ -15,7 +15,7 @@ export default function Login() {
     setError('');
 
     try {
-      const result = await axios.post('http://localhost:8080/api/auth/login', { username, password });
+      const result = await axios.post('/api/auth/login', { username, password });
       const token = result.data.token;
       login(token, result.data.username);
       navigate('/');

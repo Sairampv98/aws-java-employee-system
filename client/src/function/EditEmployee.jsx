@@ -26,12 +26,12 @@ export default function EditEmployee() {
 
     const onSubmit = async (e) => {
         e.preventDefault();
-        await axios.put(`http://localhost:8080/api/main/employee/${id}`, employee);
+        await axios.put(`/api/main/employee/${id}`, employee);
         navigate("/")
     };
 
     const loadEmployee = async () => {
-        const result = await axios.get(`http://localhost:8080/api/main/employee/${id}`);
+        const result = await axios.get(`/api/main/employee/${id}`);
         setEmployee(result.data);
     };
 
